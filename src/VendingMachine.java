@@ -31,20 +31,25 @@ public final class VendingMachine {
                     System.out.println("\nNew Balance: $" + balance);
                     System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
+
                 case "0.50":
                     balance = balance.add(new BigDecimal("0.50"));
                     System.out.println("\nNew Balance: $" + balance);
                     System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
+
                 case "1.00":
                     balance = balance.add(new BigDecimal("1.00"));
                     System.out.println("\nNew Balance: $" + balance);
                     System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
+
                 case "exit":
+
                     running = false;
                     break;
                 case "buy":
+
                     System.out.println("||| - VENDING MACHINE - |||");
                     for(Item item : inventory){
                         System.out.println(item.name() + " - $" + item.price());
@@ -54,7 +59,7 @@ public final class VendingMachine {
                     boolean found = false;
                     for (Item item : inventory){
                         if(op.equalsIgnoreCase(item.name())) {
-
+                            found = true;
                             if (balance.compareTo(item.price()) >= 0) {
                                 balance = balance.subtract(item.price());
                                 System.out.println("You've bought " + item.name() + " for $" + item.price());
@@ -63,6 +68,9 @@ public final class VendingMachine {
                             }
                         }
 
+                    }
+                    if (!found){
+                        System.out.println("Item not found.");
                     }
                     break;
 
