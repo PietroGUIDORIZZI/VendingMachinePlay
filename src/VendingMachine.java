@@ -1,5 +1,6 @@
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public final class VendingMachine {
@@ -23,6 +24,31 @@ public final class VendingMachine {
             System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
 
             String input = sc.nextLine().trim().toLowerCase();
+
+            switch (input){
+                case "0.25":
+                    balance = balance.add(new BigDecimal("0.25"));
+                    System.out.println("\nNew Balance: $" + balance);
+                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    break;
+                case "0.50":
+                    balance = balance.add(new BigDecimal("0.50"));
+                    System.out.println("\nNew Balance: $" + balance);
+                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    break;
+                case "1.00":
+                    balance = balance.add(new BigDecimal("1.00"));
+                    System.out.println("\nNew Balance: $" + balance);
+                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    break;
+                case "exit":
+                    running = false;
+                default:
+                    System.out.println("Invalid Operation. Try again.");
+
+
+
+            }
         }
 
         System.out.println("Goodbye!");
