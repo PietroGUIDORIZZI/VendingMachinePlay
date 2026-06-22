@@ -21,7 +21,7 @@ public final class VendingMachine {
 
         while (running) {
             System.out.println("\nBalance: $" + balance);
-            System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+            System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
 
             String input = sc.nextLine().trim().toLowerCase();
 
@@ -29,20 +29,44 @@ public final class VendingMachine {
                 case "0.25":
                     balance = balance.add(new BigDecimal("0.25"));
                     System.out.println("\nNew Balance: $" + balance);
-                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
                 case "0.50":
                     balance = balance.add(new BigDecimal("0.50"));
                     System.out.println("\nNew Balance: $" + balance);
-                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
                 case "1.00":
                     balance = balance.add(new BigDecimal("1.00"));
                     System.out.println("\nNew Balance: $" + balance);
-                    System.out.println("Insert coin (0.25, 0.50, 0.25), type 'buy', or 'exit':");
+                    System.out.println("Insert coin (0.25, 0.50, 1.00), type 'buy', or 'exit':");
                     break;
                 case "exit":
                     running = false;
+                    break;
+                case "buy":
+                    System.out.println("||| - VENDING MACHINE - |||");
+                    for(Item item : inventory){
+                        System.out.println(item.name() + " - $" + item.price());
+                    }
+                    System.out.println("Type the Item Name: ");
+                    String op = sc.nextLine().trim().toLowerCase();
+                    boolean found = false;
+                    for (Item item : inventory){
+                        if(op.equalsIgnoreCase(item.name())) {
+
+                            if (balance.compareTo(item.price()) >= 0) {
+                                balance = balance.subtract(item.price());
+                                System.out.println("You've bought " + item.name() + " for $" + item.price());
+                            } else {
+                                System.out.println("Insufficient funds. Insert more coins.");
+                            }
+                        }
+
+                    }
+                    break;
+
+
                 default:
                     System.out.println("Invalid Operation. Try again.");
 
